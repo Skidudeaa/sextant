@@ -44,6 +44,11 @@ const DAYS = 60;
 // 60-day window before the new units reach the floor.
 const CONFIRM = { since: '2026-10-28T15:30:00.000Z', outDir: `${OUT_DIR}-confirm`, minUnits: 150 };
 const HELDOUT = path.join(CONFIRM.outDir, 'heldout.json');
+// Amended 2026-11-29, before any confirmation unit was labeled or scored:
+// Claude Code now deletes transcripts after 21 days (cleanupPeriodDays), so
+// every `freeze --confirm` attempt merges the post-start units still on disk
+// into fresh.json and the pool reads that file.
+const FRESH = path.join(CONFIRM.outDir, 'fresh.json');
 const SAMPLE = 300;
 const MAX_USER_CHARS = 800;
 const MAX_ASSISTANT_CHARS = 400;
@@ -109,6 +114,14 @@ function snapshotHeldout({ firstDir = OUT_DIR, file = HELDOUT, all = units({ dro
 function confirmPool(heldout, fresh) {
   const pooled = [...heldout, ...fresh].filter(u => !sensitive(u.user) && !sensitive(u.assistant));
   return [...new Map(pooled.map(u => [`${u.assistant}\n${u.user}`, u])).values()];
+}
+
+/** Merge the post-start units still on disk into `file` and return the merged pool, so deleted transcripts cannot shrink it. */
+function snapshotFresh({ file = FRESH, now = units({ since: CONFIRM.since, dropNonHuman: true }) } = {}) {
+  const merged = confirmPool(fs.existsSync(file) ? readJson(file) : [], now);
+  fs.mkdirSync(path.dirname(file), { recursive: true, mode: 0o700 });
+  fs.writeFileSync(file, JSON.stringify(merged), { mode: 0o600 });
+  return merged;
 }
 
 function freeze({ outDir = OUT_DIR, all = units(), confirm = null } = {}) {
@@ -216,7 +229,7 @@ async function main(argv) {
   const run = {
     freeze: () => {
       if (argv[1] !== '--confirm') return freeze();
-      const all = confirmPool(fs.existsSync(HELDOUT) ? readJson(HELDOUT) : [], units({ since: CONFIRM.since, dropNonHuman: true }));
+      const all = confirmPool(fs.existsSync(HELDOUT) ? readJson(HELDOUT) : [], snapshotFresh());
       if (all.length < CONFIRM.minUnits) throw new Error(`confirmation needs ${CONFIRM.minUnits} unseen units (held-out snapshot plus messages after ${CONFIRM.since}); ${all.length} so far`);
       return freeze({ outDir, all, confirm: CONFIRM });
     },
@@ -227,5 +240,5 @@ async function main(argv) {
   console.log(JSON.stringify(await run(), null, 1));
 }
 
-module.exports = { CORRECTION_RE, NON_HUMAN, CONFIRM, confirmPool, snapshotHeldout, QUESTION, buildRequest, units, freeze, live, kappa, score, report, SEED };
+module.exports = { CORRECTION_RE, NON_HUMAN, CONFIRM, confirmPool, snapshotFresh, snapshotHeldout, QUESTION, buildRequest, units, freeze, live, kappa, score, report, SEED };
 if (require.main === module) main(process.argv.slice(2)).catch(error => { console.error(error.stack || error.message); process.exitCode = 1; });

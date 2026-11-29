@@ -97,3 +97,12 @@ test('the confirmation floor counts units after dropping repeats and sensitive o
   const fresh = [{ assistant: 'done', user: 'wrong file' }, { assistant: 'done', user: 'my api_key is x' }, { assistant: 'ok', user: 'thanks' }];
   assert.deepEqual(co.confirmPool(heldout, fresh), [{ assistant: 'done', user: 'wrong file' }, { assistant: 'ok', user: 'thanks' }]);
 });
+
+test('the fresh snapshot keeps post-start units after their transcript is deleted', () => {
+  const file = path.join(tmp(), 'fresh.json');
+  co.snapshotFresh({ file, now: [{ assistant: 'done', user: 'wrong file' }, { assistant: 'done', user: 'my api_key is x' }] });
+  // By the second attempt the first transcript is gone.
+  assert.deepEqual(co.snapshotFresh({ file, now: [{ assistant: 'ok', user: 'thanks' }] }),
+    [{ assistant: 'done', user: 'wrong file' }, { assistant: 'ok', user: 'thanks' }]);
+  assert.equal(JSON.parse(fs.readFileSync(file, 'utf8')).length, 2);
+});
