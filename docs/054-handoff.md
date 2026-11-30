@@ -31,7 +31,7 @@ Cold-read fixes to this handoff follow as later commits. Outside this repo: `~/.
 
 1. **Each Monday after 06:00 Chicago time, check the run.** `ls /root/sextant/.planning/jev/loop/digest-*.md` should list a digest for every Monday since 2026-11-30, or a recovery digest that JOURNAL says stands in for it. A missing digest marks a failed run. `cron.log` cannot date a failure: a successful run appends a JSON summary naming its digest, and a failed one appends a stack trace with no date.
    - A failed run is not retried and writes no digest. It still judges almost every unit, because each row is appended to `judged.jsonl` as it is judged and the other workers keep going after one throws. Those corrections appear in no digest table, so show the owner that week's rows from "Listing corrections".
-   - To recover, first check that the failed run has exited (`pgrep -af loop.js`). Then run `cd /root/sextant && node experiments/jev/loop.js run --since <UTC time ending in Z>` with the start of the last successful run, the Monday before the missing digest. For the run on 2026-11-30 that is `2026-11-30T12:00:00.000Z`; after DST starts on 2027-03-14 the 06:00 run is 11:00Z (`date +%z` gives the offset). `units()` compares timestamps as strings, so a local offset misfilters.
+   - To recover, first check that the failed run has exited: `pgrep -af '[l]oop.js'` prints nothing (the brackets keep pgrep from matching the shell that runs it). Then run `cd /root/sextant && node experiments/jev/loop.js run --since <UTC time ending in Z>` with the start of the last successful run, the Monday before the missing digest. For the run on 2026-11-30 that is `2026-11-30T12:00:00.000Z`; after DST starts on 2027-03-14 the 06:00 run is 11:00Z (`date +%z` gives the offset). `units()` compares timestamps as strings, so a local offset misfilters.
    - Never recover on a day that already has a digest, because a second run on the same day overwrites it. If you notice the failure on a Monday after that day's run, wait until Tuesday. Transcripts last 21 days, so recover within two weeks.
    - The recovery digest carries its own date and lists only the units the failed run did not reach. Record in JOURNAL which Monday it stands in for.
    - A unit that fails every time (a Jev 4xx, a missing answer) fails the recovery run too. Nothing skips it yet.
@@ -62,7 +62,7 @@ Cold-read fixes to this handoff follow as later commits. Outside this repo: `~/.
   crontab -l | grep -c loop.js    # 0 once removed; after.txt is 2 lines shorter than before.txt
   crontab $B/before.txt           # restores it
   ```
-  A run already in progress finishes. `pgrep -af loop.js` shows it.
+  A run already in progress finishes. `pgrep -af '[l]oop.js'` shows it.
 
 ## Landmines
 
