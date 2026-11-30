@@ -72,8 +72,8 @@ const buildRequest = c => ({ state: { assistant_message_end: c.assistant, user_m
 const clip = (text, max) => (text.length > max ? `${text.slice(0, Math.round(max * 0.6))} […] ${text.slice(-Math.round(max * 0.3))}` : text);
 const sensitive = text => rg.SECRET_HINT.test(text) || /somanotes|patient/i.test(text) || ce.isSensitiveSentence(text);
 
-/** Distinct (assistant tail, typed user message) pairs from allowlisted sessions changed in the last `days` days. */
-function units({ projectsRoot = path.join(os.homedir(), '.claude', 'projects'), roots = ROOTS, days = DAYS, now = Date.now(), since = null, dropNonHuman = false } = {}) {
+/** Distinct (assistant tail, typed user message) pairs from allowlisted sessions changed in the last `days` days. With withMeta, each unit also carries the cwd, timestamp and session of the first occurrence found. */
+function units({ projectsRoot = path.join(os.homedir(), '.claude', 'projects'), roots = ROOTS, days = DAYS, now = Date.now(), since = null, dropNonHuman = false, withMeta = false } = {}) {
   const found = new Map();
   for (const file of rg.walk(projectsRoot)) {
     if (/\/(subagents|workflows)\//.test(file) || /somanotes/i.test(file) || fs.statSync(file).mtimeMs < now - days * 86400e3) continue;
@@ -92,7 +92,12 @@ function units({ projectsRoot = path.join(os.homedir(), '.claude', 'projects'), 
         // A session's opening message has nothing before it to correct.
         if (assistant) {
           const unit = { assistant: clip(assistant, MAX_ASSISTANT_CHARS), user: clip(user, MAX_USER_CHARS) };
-          found.set(JSON.stringify(unit), unit);
+          const key = JSON.stringify(unit);
+          if (withMeta) {
+            if (found.has(key)) continue;
+            Object.assign(unit, { cwd: record.cwd, at: record.timestamp, session: record.sessionId });
+          }
+          found.set(key, unit);
         }
       }
     }
@@ -240,5 +245,5 @@ async function main(argv) {
   console.log(JSON.stringify(await run(), null, 1));
 }
 
-module.exports = { CORRECTION_RE, NON_HUMAN, CONFIRM, confirmPool, snapshotFresh, snapshotHeldout, QUESTION, buildRequest, units, freeze, live, kappa, score, report, SEED };
+module.exports = { CORRECTION_RE, NON_HUMAN, CONFIRM, ROOTS, sensitive, confirmPool, snapshotFresh, snapshotHeldout, QUESTION, buildRequest, units, freeze, live, kappa, score, report, SEED };
 if (require.main === module) main(process.argv.slice(2)).catch(error => { console.error(error.stack || error.message); process.exitCode = 1; });

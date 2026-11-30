@@ -367,6 +367,31 @@ Labeler brief, as used on 2026-10-28 (paths changed for the confirmation):
 
 **Confirmation result (2026-11-29): PASS.** Frozen at 07:04Z on 150 units (94 held-out, 56 post-start; none dropped as sensitive, no redactions). The two Sonnet labelers, one in reverse order, agreed on 148 of 150 (kappa 0.96) and found 37 corrections. Jev 1.14 at 0.5: 128 correct, precision 0.79, recall 0.62. The regex: 113 correct, precision 1.00, recall 0.05. Jev alone was right on 21 units and the regex alone on 6; exact sign test p = 0.006. Cost $0.0033, 150 requests, 0 failures. Every unit is human-typed by construction, so the all-units and human-typed rows are identical. Recall is lower than on the first sample (0.71): Jev flags 29 where the labelers found 37, so a correction rate read from it runs at about 78% of the labeled rate. The ledger may use it as its correction outcome, with that bias stated.
 
+## 14. Correction loop: which written rule does a correction concern? (2026-11-29)
+
+The owner asked on 2026-11-29 to build the self-improving loop (local model, homemade harness, Jev and Sextant). The form the evidence supports runs weekly. Jev finds corrections with the §13 question, Jev ties each one to the written rule it concerns, code counts repeats per rule across runs, a local model drafts a rule where none exists, and the owner merges changes by hand. Search is left out because docs/050 found no headroom there. The loop never edits an instruction file. Attribution is the untested step, so this gate runs before the weekly command is built (`experiments/jev/loop.js`).
+
+*Preregistered 2026-11-29, before any attribution call or draft:*
+- **Units:** the 37 confirmation corrections (both labelers said correction). The 2026-11-29 bucketing found a written rule for 18 of them and called 19 one-off steering. Of the 18 rules, 7 existed when the message was sent, 4 were added later and 7 were added on 2026-11-29 from these messages.
+- **Gold:** `experiments/jev/loop-gold.json` lists, for each of the 18, the rules a careful reader would accept, by file and opening words.
+- **Candidates:** every bullet and prose paragraph of the global CLAUDE.md, AGENT_INSTRUCTIONS.md, the lessons skill and the six repos' CLAUDE.md, AGENTS.md and `.claude/rules`, minus texts `sensitive()` drops. The units carry no repo, so every repo's rules compete.
+- **Jev:** one Noul per candidate rule over the unit's state, fanned out over requests under 160k characters. The attributed rule is the highest Noul if it reaches 0.5 (`ATTRIBUTE_MIN`), and none otherwise.
+- **Baseline:** BM25 top-1 over the same candidates, with the user message as the query.
+- **Pass:** an attributor passes when its rule is acceptable for at least 12 of the 18 and for at least 7 of the 11 whose rule predates 2026-11-29. If both pass, the loop uses the one with more acceptable answers on the 18, and BM25 on a tie. If neither passes, the weekly loop is not built.
+- **Reported only:** how many of the 19 one-offs Jev ties to no rule. The bucketing did not ask whether a rule covers them.
+- **Drafter:** Gemma 3 4B (Q4_K_M on CPU, temperature 0) drafts a rule for each of the 7 corrections whose rule was written on 2026-11-29. Jev judges whether each draft asks for the same behavior as the approved rule (Noul at least 0.5). The loop keeps the drafter if at least 4 of 7 match.
+- **Live kill:** the loop is deleted after four weekly digests unless they led to at least two instruction changes the owner merged.
+
+The 7 rules written on 2026-11-29 came from these same messages, so they are easy targets for both attributors. The 11 older rules are the fair test, which is why they carry their own threshold.
+
+**Gate result (2026-11-29): PASS, Jev attributes.** There were 803 candidate rules from 37 files after `sensitive()` dropped 81, and the run used $0.17 of Jev input. Jev's attributed rule was acceptable for 14 of 18 corrections and for 8 of the 11 older rules. BM25 managed 7 of 18 and 3 of 11. Two of Jev's four misses (c-15, c-63) went to defGen2 source-registry and ISW rules that match what the user complained about, where the bucketing had picked message-style rules. The other two (c-3, c-114) were plain misses. Jev also tied all 19 one-offs to some rule at 0.5 or more, mostly a rule that shares the topic, such as the jan25 lyrics rule for a wrong song. Their highest Noul ran from 0.50 to 0.84, against 0.58 to 0.97 for correct attributions. A Noul per rule therefore cannot report that no rule covers a correction.
+
+**Drafter: dropped, 0 of 7.** No Gemma 3 4B draft matched the approved rule, and Jev's highest same-behavior Noul was 0.36. The model read two corrections as complaints about the user's language and drafted rules to end the conversation. Each draft took 7 to 18 seconds on CPU.
+
+**Exploratory, after the gate:** a companion Noul asking whether the correction concerns a habit that would recur (`DURABLE`) got 25 of 37 against the bucketing. It found 9 of the 18 rule-backed corrections and called 3 of the 19 one-offs habits. It misses remembered facts (Dwell, Opus 5.5), which are not habits. The weekly digest sorts by it and filters only the repeat count on it, which makes that count conservative. It needs a prospective check before anything else relies on it.
+
+**First live pass** (`loop.js run --since 2026-11-22T00:00:00.000Z`): 16 new units, 3 corrections, $0.02. The two corrections scored as habits linked to plausible rules (the global "Be concise" line and the theLongWay house paragraph). The one-off sorted last.
+
 ## Provider rounds probabilities to cents
 
 `jev-1.13.0` returns Choice and Score probabilities rounded to 0.01. Summed, n rounded values can miss 1 by up to n × 0.005. The experiment client required |sum − 1| ≤ 0.001. Consequences:

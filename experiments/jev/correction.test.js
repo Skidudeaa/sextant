@@ -106,3 +106,18 @@ test('the fresh snapshot keeps post-start units after their transcript is delete
     [{ assistant: 'done', user: 'wrong file' }, { assistant: 'ok', user: 'thanks' }]);
   assert.equal(JSON.parse(fs.readFileSync(file, 'utf8')).length, 2);
 });
+
+test('units carries cwd, timestamp and session only when asked', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'units-meta-'));
+  const repo = path.join(dir, 'repo');
+  fs.mkdirSync(path.join(dir, 'projects', 'p'), { recursive: true });
+  const records = [
+    { type: 'assistant', message: { content: [{ type: 'text', text: 'I changed the file.' }] } },
+    { type: 'user', cwd: repo, timestamp: '2026-11-29T10:00:00.000Z', sessionId: 's1', message: { content: 'that is the wrong file' } },
+  ];
+  fs.writeFileSync(path.join(dir, 'projects', 'p', 'a.jsonl'), records.map(record => JSON.stringify(record)).join('\n'));
+  const opts = { projectsRoot: path.join(dir, 'projects'), roots: [repo], days: 1 };
+  assert.deepEqual(co.units(opts), [{ assistant: 'I changed the file.', user: 'that is the wrong file' }]);
+  assert.deepEqual(co.units({ ...opts, withMeta: true }),
+    [{ assistant: 'I changed the file.', user: 'that is the wrong file', cwd: repo, at: '2026-11-29T10:00:00.000Z', session: 's1' }]);
+});

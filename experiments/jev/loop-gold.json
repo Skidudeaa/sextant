@@ -1,0 +1,293 @@
+{
+ "fixed": "2026-11-29, before any attribution call or draft (docs/049 §14)",
+ "source": "the 2026-11-29 bucketing of the 37 docs/049 §13 confirmation corrections; acceptable = rules a careful reader would accept as covering the objection, matched by file and opening words",
+ "items": {
+  "c-40": {
+   "bucket": "rule-before",
+   "acceptable": [
+    [
+     "/root/.claude/CLAUDE.md",
+     "Be concise; lead with the outcome"
+    ],
+    [
+     "/root/.claude/AGENT_INSTRUCTIONS.md",
+     "Put the result in the first line"
+    ],
+    [
+     "/root/.claude/AGENT_INSTRUCTIONS.md",
+     "Keep only what I will act on"
+    ],
+    [
+     "/root/.claude/AGENT_INSTRUCTIONS.md",
+     "I am scanning your messages"
+    ]
+   ]
+  },
+  "c-112": {
+   "bucket": "rule-before",
+   "acceptable": [
+    [
+     "/root/.claude/CLAUDE.md",
+     "Be concise; lead with the outcome"
+    ],
+    [
+     "/root/.claude/AGENT_INSTRUCTIONS.md",
+     "Put the result in the first line"
+    ],
+    [
+     "/root/.claude/AGENT_INSTRUCTIONS.md",
+     "Keep only what I will act on"
+    ],
+    [
+     "/root/.claude/AGENT_INSTRUCTIONS.md",
+     "I am scanning your messages"
+    ]
+   ]
+  },
+  "c-63": {
+   "bucket": "rule-before",
+   "acceptable": [
+    [
+     "/root/.claude/AGENT_INSTRUCTIONS.md",
+     "Put the result in the first line"
+    ],
+    [
+     "/root/.claude/CLAUDE.md",
+     "Be concise; lead with the outcome"
+    ],
+    [
+     "/root/.claude/CLAUDE.md",
+     "When reporting, restate the ORIGINATING symptom"
+    ]
+   ]
+  },
+  "c-15": {
+   "bucket": "rule-before",
+   "acceptable": [
+    [
+     "/root/.claude/CLAUDE.md",
+     "To explain wrong/missing output, trace actual VALUES"
+    ],
+    [
+     "/root/.claude/CLAUDE.md",
+     "Ground a design in raw facts"
+    ],
+    [
+     "/root/.claude/AGENT_INSTRUCTIONS.md",
+     "Read the relevant files before editing"
+    ],
+    [
+     "/root/.claude/AGENT_INSTRUCTIONS.md",
+     "You are my adversarial collaborator"
+    ],
+    [
+     "/root/agent-skills/lessons/SKILL.md",
+     "A wrong STOP costs more than a wrong fact"
+    ]
+   ]
+  },
+  "c-116": {
+   "bucket": "rule-before",
+   "acceptable": [
+    [
+     "/root/.claude/AGENT_INSTRUCTIONS.md",
+     "Use plain sentences"
+    ],
+    [
+     "/root/.claude/AGENT_INSTRUCTIONS.md",
+     "Preserve public interfaces and existing behavior"
+    ],
+    [
+     "/root/.claude/AGENT_INSTRUCTIONS.md",
+     "Do not remove or simplify working functionality"
+    ]
+   ]
+  },
+  "c-100": {
+   "bucket": "rule-before",
+   "acceptable": [
+    [
+     "/root/.claude/CLAUDE.md",
+     "Asking the user for a ruling is stalling"
+    ],
+    [
+     "/root/.claude/AGENT_INSTRUCTIONS.md",
+     "State assumptions only if they affect the implementation"
+    ],
+    [
+     "/root/agent-skills/lessons/SKILL.md",
+     "An approved plan executes END-TO-END"
+    ],
+    [
+     "/root/.claude/CLAUDE.md",
+     "When reporting, restate the ORIGINATING symptom"
+    ]
+   ]
+  },
+  "c-90": {
+   "bucket": "rule-before",
+   "acceptable": [
+    [
+     "/root/.claude/CLAUDE.md",
+     "Asking the user for a ruling is stalling"
+    ],
+    [
+     "/root/.claude/AGENT_INSTRUCTIONS.md",
+     "State assumptions only if they affect the implementation"
+    ],
+    [
+     "/root/agent-skills/lessons/SKILL.md",
+     "An approved plan executes END-TO-END"
+    ]
+   ]
+  },
+  "c-3": {
+   "bucket": "rule-after",
+   "acceptable": [
+    [
+     "/root/.claude/CLAUDE.md",
+     "On visual surfaces, measurements describe boxes"
+    ],
+    [
+     "/root/.claude/CLAUDE.md",
+     "A live probe reads the DEPLOYED process"
+    ],
+    [
+     "/root/agent-skills/lessons/SKILL.md",
+     "Before screenshotting a surface"
+    ]
+   ]
+  },
+  "c-60": {
+   "bucket": "rule-after",
+   "acceptable": [
+    [
+     "/root/.claude/CLAUDE.md",
+     "Never publish work as a claude.ai Artifact"
+    ],
+    [
+     "/root/theLongWay/AGENTS.md",
+     "Never publish project output as a claude.ai Artifact"
+    ],
+    [
+     "/root/agent-skills/lessons/SKILL.md",
+     "Reference documents land as FILES IN THE REPO"
+    ]
+   ]
+  },
+  "c-92": {
+   "bucket": "rule-after",
+   "acceptable": [
+    [
+     "/root/.claude/CLAUDE.md",
+     "User's daily driver model is Gemini 3.1 Pro"
+    ]
+   ]
+  },
+  "c-106": {
+   "bucket": "rule-after",
+   "acceptable": [
+    [
+     "/root/theLongWay/AGENTS.md",
+     "The house ("
+    ]
+   ]
+  },
+  "c-46": {
+   "bucket": "no-rule-then",
+   "acceptable": [
+    [
+     "/root/.claude/CLAUDE.md",
+     "Before hand-building, research existing methods"
+    ],
+    [
+     "/root/.claude/AGENT_INSTRUCTIONS.md",
+     "Search for existing abstractions"
+    ]
+   ]
+  },
+  "c-73": {
+   "bucket": "no-rule-then",
+   "acceptable": [
+    [
+     "/root/.claude/CLAUDE.md",
+     "Before using TypeSafe's Jev"
+    ]
+   ]
+  },
+  "c-128": {
+   "bucket": "no-rule-then",
+   "acceptable": [
+    [
+     "/root/.claude/CLAUDE.md",
+     "Before using TypeSafe's Jev"
+    ]
+   ]
+  },
+  "c-114": {
+   "bucket": "no-rule-then",
+   "acceptable": [
+    [
+     "/root/.claude/CLAUDE.md",
+     "Ground a design in raw facts"
+    ],
+    [
+     "/root/.claude/CLAUDE.md",
+     "Before hand-building, research existing methods"
+    ]
+   ]
+  },
+  "c-96": {
+   "bucket": "no-rule-then",
+   "acceptable": [
+    [
+     "/root/.claude/CLAUDE.md",
+     "Before giving steps or a plan, re-read"
+    ]
+   ]
+  },
+  "c-129": {
+   "bucket": "no-rule-then",
+   "acceptable": [
+    [
+     "/root/.claude/CLAUDE.md",
+     "Before giving steps or a plan, re-read"
+    ],
+    [
+     "/root/.claude/AGENT_INSTRUCTIONS.md",
+     "I am a scientist working solo"
+    ]
+   ]
+  },
+  "c-74": {
+   "bucket": "no-rule-then",
+   "acceptable": [
+    [
+     "/root/.claude/CLAUDE.md",
+     "jan25's iPad app is named Dwell"
+    ]
+   ]
+  }
+ },
+ "oneOff": [
+  "c-4",
+  "c-6",
+  "c-14",
+  "c-19",
+  "c-32",
+  "c-37",
+  "c-41",
+  "c-61",
+  "c-71",
+  "c-72",
+  "c-78",
+  "c-86",
+  "c-93",
+  "c-115",
+  "c-125",
+  "c-138",
+  "c-143",
+  "c-145",
+  "c-149"
+ ]
+}
